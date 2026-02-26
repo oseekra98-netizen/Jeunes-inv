@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concours Jeunes Investisseurs 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #dde6ef;               /* Fond bleu-gris clair */
+            --header-bg: #10357d;             /* Bleu foncé du header */
+            --accent-gold: #f59e0b;           /* Bordure orange */
+            --text-main: #1e3a8a;             /* Bleu des titres */
+            --card-bg: #ffffff;               /* Fond blanc des cartes */
+            --border-color: #e5e7eb;          /* Gris clair bordures */
+            --radio-blue: #1e40af;            /* Bleu des boutons radio */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body { background-color: var(--bg-page); min-height: 100vh; display: flex; flex-direction: column; }
+
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-content { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 700px;
+            border-radius: 12px;
+            padding: 35px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .card-top-border {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background-color: var(--accent-gold);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .active { display: block; animation: fadeIn 0.4s ease; }
+
+        h2 { color: var(--text-main); font-size: 24px; margin-bottom: 25px; font-weight: 700; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main); font-size: 15px; }
+        
+        input[type="text"], input[type="tel"], textarea {
+            width: 100%; padding: 12px; border: 1px solid var(--border-color);
+            border-radius: 8px; background: #f9fafb; outline: none; font-size: 14px;
+        }
+
+        .options-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 10px; margin-bottom: 25px; }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+        .option-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px; padding: 15px;
+            display: flex; align-items: center; cursor: pointer; transition: 0.2s;
+        }
+
+        .option-card:has(input:checked) { border: 2px solid var(--accent-gold); }
+        .option-card input { position: absolute; opacity: 0; }
+
+        .custom-radio {
+            width: 18px; height: 18px; border: 2px solid var(--radio-blue);
+            border-radius: 50%; margin-right: 12px; position: relative;
+        }
+
+        .option-card input:checked + .custom-radio::after {
+            content: ""; width: 8px; height: 8px; background: var(--radio-blue);
+            border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .btn-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 25px; }
+        .nav-buttons { display: flex; justify-content: center; gap: 15px; width: 100%; }
+        
+        .btn { padding: 12px 30px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; font-size: 15px; transition: 0.3s; }
+        .btn-start { background-color: var(--header-bg); color: white; padding: 18px 45px; font-size: 18px; border-radius: 50px; }
+        .btn-back { background: white; border: 1px solid var(--border-color); color: #6b7280; flex: 1; }
+
+Osee Royal, [26/02/2026 16:16]
+.btn-next { background-color: var(--header-bg); color: white; flex: 2; }
+        
+        .btn-home-link { 
+            background: none; border: none; color: var(--text-main); 
+            text-decoration: underline; font-size: 13px; cursor: pointer; margin-top: 10px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #home-page { text-align: center; }
+        #home-page p { color: var(--text-main); margin-bottom: 30px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<header>CONCOURS JEUNES INVESTISSEURS</header>
+
+<div class="main-content">
+
+    <div id="home-page" class="container active">
+        <div class="card-top-border"></div>
+        <h2 style="font-size: 30px;">Bienvenue au Concours 2026</h2>
+        <p>Prêt à transformer votre idée en projet concret ?</p>
+        <div class="btn-wrapper">
+            <button class="btn btn-start" onclick="nextStep('step1')">Cliquez ici pour commencer</button>
+        </div>
+    </div>
+
+    <div id="step1" class="container">
+        <div class="card-top-border"></div>
+        <h2>Identité et Contact</h2>
+        <div class="form-group">
+            <label>Nom et prénoms : *</label>
+            <input type="text" placeholder="Votre réponse">
+        </div>
+        <div class="form-group">
+            <label>Numéro WhatsApp : *</label>
+            <input type="tel" placeholder="Ex: 0700000000">
+        </div>
+        <div class="btn-wrapper">
+            <div class="nav-buttons">
+                <button class="btn btn-next" onclick="nextStep('step2')">Continuer</button>
+            </div>
+            <button class="btn-home-link" onclick="nextStep('home-page')">Retour à l'accueil</button>
+        </div>
+    </div>
+
+    <div id="step2" class="container">
+        <div class="card-top-border"></div>
+        <h2>Source d'information</h2>
+        <label>Comment avez-vous entendu parler de nous ? *</label>
+        <div class="options-grid grid-2" style="margin-top:15px;">
+            <label class="option-card"><input type="radio" name="src" value="RS"><span class="custom-radio"></span><span>Réseaux sociaux</span></label>
+            <label class="option-card"><input type="radio" name="src" value="Amis"><span class="custom-radio"></span><span>Amis</span></label>
+            <label class="option-card"><input type="radio" name="src" value="Bouche"><span class="custom-radio"></span><span>Bouche à oreille</span></label>
+            <label class="option-card"><input type="radio" name="src" value="Autre"><span class="custom-radio"></span><span>Autre</span></label>
+        </div>
+        <div class="btn-wrapper">
+            <div class="nav-buttons">
+                <button class="btn btn-back" onclick="nextStep('step1')">Retour</button>
+                <button class="btn btn-next" onclick="nextStep('stepFinal')">Terminer</button>
+            </div>
+            <button class="btn-home-link" onclick="nextStep('home-page')">Retour à l'accueil</button>
+        </div>
+    </div>
+
+    <div id="stepFinal" class="container">
+        <div class="card-top-border"></div>
+        <h2>Dossier envoyé ! 🚀</h2>
+        <p style="color: var(--text-main); line-height: 1.6;">Merci pour votre participation. Nous reviendrons vers vous très prochainement.</p>
+        <div class="btn-wrapper">
+            <button class="btn btn-next" onclick="location.reload()">Quitter</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function nextStep(stepId) {
+        document.querySelectorAll('.container').forEach(c => {
+            c.classList.remove('active');
+            c.style.display = 'none';
+        });
+        const target = document.getElementById(stepId);
+        target.style.display = 'block';
+        setTimeout(() => target.classList.add('active'), 10);
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
